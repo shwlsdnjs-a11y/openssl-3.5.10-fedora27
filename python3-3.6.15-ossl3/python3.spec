@@ -14,7 +14,7 @@ URL: https://www.python.org/
 #  WARNING  When rebasing to a new Python version,
 #           remember to update the python3-docs package as well
 Version: %{pybasever}.15
-Release: 1.ossl3%{?dist}
+Release: 2.ossl3%{?dist}
 
 # OpenSSL 3.5.x used for _ssl/_hashlib (instead of the system OpenSSL 1.1).
 # Build-time tree with headers + libs (extracted openssl-libs/-devel RPMs):
@@ -403,7 +403,9 @@ Patch294: 00294-define-TLS-cipher-suite-on-build-time.patch
 Patch319: 00319-test_tarfile_ppc64.patch
 Patch343: 00343-faulthandler-gcc10.patch
 Patch353: 00353-architecture-names-upstream-downstream.patch
-Patch358: 00358-align-allocations-and-pygc_head-to-16-bytes-on-64-bit-platforms.patch
+# Patch358 (PyGC_Head 16-byte alignment) intentionally NOT applied: it grows
+# PyGC_Head 24->32 bytes on x86_64 and breaks the ABI of every C extension
+# built for the stock F27 python3 ("Fatal Python error: GC object already tracked").
 Patch361: 00361-openssl-3-compatibility.patch
 Patch375: 00375-fix-test_distance-to-enable-build-on-i686.patch
 Patch378: 00378-support-expat-2-4-5.patch
@@ -637,7 +639,6 @@ sed -r -i s/'_PIP_VERSION = "[0-9.]+"'/'_PIP_VERSION = "%{pip_version}"'/ Lib/en
 %patch319 -p1
 %patch343 -p1
 %patch353 -p1
-%patch358 -p1
 %patch361 -p1
 %patch375 -p1
 %patch378 -p1
@@ -1563,6 +1564,9 @@ fi
 # ======================================================
 
 %changelog
+* Thu Dec 10 2026 Builder <root@localhost> - 3.6.15-2.ossl3
+- Drop patch 00358 (PyGC_Head alignment): keeps the F27 C-extension ABI
+
 * Wed Dec 09 2026 Builder <root@localhost> - 3.6.15-1.ossl3
 - Rebase to 3.6.15; link _ssl/_hashlib against OpenSSL 3.5.x (libssl.so.3)
 - Build without PGO/LTO, test suite and debug subpackages (emulated build)
