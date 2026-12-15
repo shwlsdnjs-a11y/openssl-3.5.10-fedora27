@@ -11,6 +11,7 @@ use OpenSSL 3.5.10. See [python3-3.6.15-ossl3/README.md](python3-3.6.15-ossl3/RE
 
 ## OpenSSH 10.6p2 linked to OpenSSL 3.5.10
 
-`openssh-10.6p2-fc27/` contains `openssh`, `openssh-clients` and `openssh-server` 10.6p2-2 for Fedora 27.
-Release 2 adds `KillMode=process` to `sshd.service`, so restarting sshd no longer drops open SSH sessions.
+`openssh-10.6p2-fc27/` contains `openssh`, `openssh-clients` and `openssh-server` 10.6p2-3 for Fedora 27.
+Release 3 compiles in `XAuthLocation /usr/bin/xauth`, so X11 forwarding works; it keeps release 2's `KillMode=process`
+(restarting sshd no longer drops open SSH sessions).
 See [openssh-10.6p2-fc27/README.md](openssh-10.6p2-fc27/README.md).

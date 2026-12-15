@@ -3,7 +3,7 @@
 
 Name:           openssh
 Version:        10.6p2
-Release:        2.fc27
+Release:        3.fc27
 Summary:        OpenSSH secure shell client and server
 License:        BSD-2-Clause
 URL:            https://www.openssh.com/
@@ -44,7 +44,7 @@ export LD_LIBRARY_PATH="/opt/openssl-3.5.10/usr/lib64"
 ./configure --prefix=%{_prefix} --sysconfdir=%{_sysconfdir}/ssh \
   --libexecdir=%{_libexecdir}/openssh --with-ssl-dir=/opt/openssl-3.5.10/usr \
   --with-zlib --with-pam --with-selinux --with-pid-dir=/run \
-  --with-privsep-path=/var/empty/sshd
+  --with-privsep-path=/var/empty/sshd --with-xauth=/usr/bin/xauth
 make %{?_smp_mflags}
 
 %install
@@ -114,3 +114,12 @@ getent passwd sshd >/dev/null || useradd -r -g sshd -d /var/empty/sshd -s /sbin/
 %{_unitdir}/sshd.service
 %{_mandir}/man5/sshd_config.5*
 %{_mandir}/man8/*
+
+%changelog
+* Tue Dec 15 2026 Builder <root@localhost> - 10.6p2-3.fc27
+- Compile in XAuthLocation /usr/bin/xauth (--with-xauth); X11 forwarding
+  failed because the default pointed to a nonexistent xauth path
+
+* Thu Dec 10 2026 Builder <root@localhost> - 10.6p2-2.fc27
+- sshd.service: KillMode=process, ExecReload
+- Install contrib/ssh-copy-id; disable debuginfo; build against OpenSSL 3.5.10
